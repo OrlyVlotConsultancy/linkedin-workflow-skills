@@ -1,0 +1,214 @@
+{
+  "format": "linkedin-workbook-v1",
+  "version": 1,
+  "tabs": {
+    "Settings": [
+      "key",
+      "value",
+      "updated_at"
+    ],
+    "Contacts": [
+      "contact_id",
+      "profile_url",
+      "profile_aliases_json",
+      "display_name",
+      "first_name",
+      "organization_key",
+      "organization_name",
+      "organization_url",
+      "organization_suppressed",
+      "organization_suppression_reason",
+      "connection_state",
+      "connection_observed_at",
+      "acceptance_date",
+      "acceptance_date_precision",
+      "sector",
+      "business_role",
+      "research_state",
+      "suppressed",
+      "suppression_reason",
+      "updated_at"
+    ],
+    "Research": [
+      "claim_id",
+      "contact_id",
+      "claim",
+      "outcome",
+      "value",
+      "source_url",
+      "source_excerpt",
+      "checked_at",
+      "organization_key",
+      "notes"
+    ],
+    "Campaigns": [
+      "campaign_id",
+      "version",
+      "purpose",
+      "eligibility_json",
+      "templates_json",
+      "offer_sources_json",
+      "authorization_ref",
+      "authorized_at",
+      "requested_count",
+      "starts_at",
+      "ends_at",
+      "status"
+    ],
+    "Messages": [
+      "message_id",
+      "campaign_id",
+      "campaign_version",
+      "contact_id",
+      "organization_key",
+      "variant",
+      "values_json",
+      "exact_text",
+      "text_version",
+      "thread_url",
+      "history_checked_at",
+      "direction",
+      "status",
+      "action_id",
+      "sent_at",
+      "reply_status"
+    ],
+    "Feed": [
+      "post_key",
+      "post_url",
+      "author_url",
+      "author_name",
+      "observed_text",
+      "observed_at",
+      "decision",
+      "reason",
+      "existing_like",
+      "own_comment_check",
+      "comment_text",
+      "like_action_id",
+      "comment_action_id",
+      "status"
+    ],
+    "Actions": [
+      "action_id",
+      "run_id",
+      "account_url",
+      "workflow",
+      "action_kind",
+      "target_key",
+      "contact_id",
+      "campaign_id",
+      "organization_key",
+      "exact_text",
+      "state",
+      "intent_at",
+      "dispatch_at",
+      "confirmed_at",
+      "evidence",
+      "source_url",
+      "reason",
+      "updated_at"
+    ],
+    "Runs": [
+      "run_id",
+      "workflow",
+      "account_url",
+      "started_at",
+      "finished_at",
+      "status",
+      "scope_json",
+      "checkpoint_json",
+      "confirmed_count",
+      "unknown_count",
+      "coverage",
+      "gap_reason",
+      "elapsed_seconds"
+    ]
+  },
+  "enums": {
+    "Contacts.connection_state": [
+      "unknown",
+      "not_connected",
+      "pending",
+      "connected"
+    ],
+    "Contacts.acceptance_date_precision": [
+      "unknown",
+      "day",
+      "timestamp"
+    ],
+    "Contacts.research_state": [
+      "not_researched",
+      "classified",
+      "partial",
+      "complete",
+      "review"
+    ],
+    "Contacts.suppressed": [
+      "false",
+      "true",
+      "unknown"
+    ],
+    "Contacts.organization_suppressed": [
+      "false",
+      "true",
+      "unknown"
+    ],
+    "Research.outcome": [
+      "found",
+      "not_found",
+      "unresolved",
+      "not_researched"
+    ],
+    "Messages.direction": [
+      "outbound",
+      "inbound"
+    ],
+    "Messages.status": [
+      "draft",
+      "review",
+      "ready",
+      "dispatching",
+      "confirmed",
+      "unknown",
+      "cancelled",
+      "already_present"
+    ],
+    "Feed.decision": [
+      "like",
+      "comment",
+      "skip",
+      "review"
+    ],
+    "Feed.own_comment_check": [
+      "not_checked",
+      "absent_verified",
+      "present",
+      "incomplete"
+    ],
+    "Actions.state": [
+      "intent",
+      "dispatching",
+      "confirmed",
+      "unknown",
+      "cancelled",
+      "observed_existing"
+    ],
+    "Runs.status": [
+      "running",
+      "complete",
+      "partial",
+      "waiting_for_user",
+      "platform_stop"
+    ]
+  },
+  "settings": {
+    "schema_version": "1",
+    "account_url": "",
+    "operator_run_id": "",
+    "locale": "en",
+    "execution_mode": "manual",
+    "retention_days": "90",
+    "created_by": "LinkedIn Workflow Skills"
+  }
+}

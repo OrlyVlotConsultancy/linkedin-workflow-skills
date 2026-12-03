@@ -1,0 +1,4 @@
+interface:
+  display_name: "LinkedIn Contact Researcher"
+  short_description: "Research contacts with source evidence"
+  default_prompt: "Use $linkedin-contact-researcher to classify these contacts and research the business owners, with sources and unresolved facts kept separate."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "LinkedIn Conversation Assistant"
+  short_description: "Write and track personal conversations"
+  default_prompt: "Use $linkedin-conversation-assistant for 20 new eligible contacts from my Sheet, with my approved A/B texts and no automatic follow-ups."
