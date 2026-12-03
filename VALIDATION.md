@@ -24,7 +24,13 @@ shared schema/instructions and packages rebuilt. No external actions were used.
 ## Still to verify
 
 - Creation and readback of a real private native Google Sheet.
-- Public GitHub pages and downloaded archives.
 - ChatGPT plugin packaging, publication review and actual public installation links.
+
+## Public release readback
+
+The repository is PUBLIC with main as its default branch. Each of the four skill
+pages returned HTTP 200 without authentication. All four ZIPs were downloaded
+without credentials and their SHA-256 hashes matched downloads/sha256.json.
+Reproduce this check with `python tools/verify_public.py`.
 
 No live LinkedIn invitations, messages, likes or comments were performed for this release. No claim is made that LinkedIn allows browser automation. Instruction tests and workbook tests do not establish atomic concurrency or exactly-once execution.
