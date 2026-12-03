@@ -23,8 +23,19 @@ shared schema/instructions and packages rebuilt. No external actions were used.
 
 ## Still to verify
 
-- Creation and readback of a real private native Google Sheet.
+- Native dropdown behavior, visual layout and synthetic action-state roundtrip.
 - ChatGPT plugin packaging, publication review and actual public installation links.
+
+## Native Google Sheets trial
+
+A blank workbook authored using the bundled Artifact Tool was imported with
+native Google Sheets conversion. Readback confirmed all eight exact tab names,
+all header arrays, schema version 1, manual execution mode and frozen headers.
+Drive metadata confirmed shared=false and only the creator as owner. No real
+contacts or messages were included. The private file identity and raw header
+readback are retained outside published files. Visual and dropdown verification
+remain separate, incomplete checks. Import selected a different locale/timezone
+from Settings, so those need explicit reconciliation before execution testing.
 
 ## Public release readback
 
