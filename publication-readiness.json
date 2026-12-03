@@ -1,0 +1,17 @@
+{
+  "packages": [
+    "linkedin-network-builder-plugin.zip",
+    "linkedin-contact-researcher-plugin.zip",
+    "linkedin-conversation-assistant-plugin.zip",
+    "linkedin-feed-assistant-plugin.zip"
+  ],
+  "state": "draft_not_submission_ready",
+  "public_directory_listings": false,
+  "remaining": [
+    "Verify publisher identity and country targeting with creator",
+    "Generate and inspect required icons",
+    "Verify all listing URL content without login",
+    "Validate saved portal metadata and complete user-only attestations",
+    "Obtain and verify actual public publication status"
+  ]
+}
