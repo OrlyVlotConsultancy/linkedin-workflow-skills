@@ -10,7 +10,7 @@ import hashlib
 
 ROOT = Path(__file__).resolve().parent
 BASE = "https://github.com/OrlyVlotConsultancy/linkedin-workflow-skills"
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 TABS = {
     "Settings": ["key", "value", "updated_at"],
@@ -82,6 +82,21 @@ The optional `../scripts/create_workbook.py OUTPUT.xlsx` makes a styled blank
 template for import if Python/openpyxl is available. It does not authenticate,
 upload to Drive or prove native Sheet creation. Use native connector creation
 instead when the host supports it and its own instructions permit that route.
+
+## Prove that the workbook is being used
+
+Setup is incomplete until the real native Sheet URL, private access, schema marker
+and exact headers have been read back. A local file or a planned tool call is not
+completion. If creation/access fails, report preparation-only and the exact missing
+capability; do not pretend a Sheet exists or perform external LinkedIn actions.
+For every workflow, persist the relevant rows: Network Builder uses Contacts and
+Actions; Contact Researcher uses Research and the reviewed Contacts projection;
+Conversation Assistant uses Campaigns/Messages/Actions; Feed Assistant uses
+Feed/Actions. All four keep Runs checkpoints, including draft-only sessions.
+After each bounded write, read back stable IDs, exact draft/source text, status
+and checkpoint from the same Sheet. Unverified persistence is a storage error,
+not completed administration. Fix it before external actions. End each session
+with the actual Sheet URL and verified counts separated from unsaved proposals.
 
 ## Existing files and edits
 
@@ -164,8 +179,8 @@ Report preparation, confirmed actions, user-reported actions and unknowns apart.
 
 OPERATING = """# Ordinary LinkedIn: execution and boundaries
 
-No Sales Navigator subscription, /sales/ URL, Navigator list, private CRM, Neon,
-Cloudflare or publisher backend is required. Work with ordinary profile URLs,
+No Sales Navigator subscription, /sales/ URL, Navigator list, private CRM or
+publisher backend is required. Work with ordinary profile URLs,
 company pages, public websites, user-provided exports/text and Messaging/feed.
 Tools remain the user's own authenticated tools; a skill adds no permissions.
 
@@ -199,6 +214,22 @@ temporarily unavailable. State the actual blocker and checkpoint; do not label
 tool trouble as a LinkedIn restriction without platform evidence.
 
 Official policy: https://www.linkedin.com/help/linkedin/answer/a1341543
+
+## Portable and low-maintenance operation
+
+Discover current tool schemas and permissions on first use and after a capability
+change. Inspect current visible UI labels, recipient identity, note limits and
+confirmation behavior; never hardcode selectors, page sizes, sending quotas or
+product-plan assumptions. Recheck platform policy before a new live session,
+reuse that session's result, and refresh after a material notice or access change.
+Use the current user's own purpose, tone, offer, audience and interests. There is
+no default company positioning, sector taxonomy, approved campaign, contact list
+or business account. Never derive such inputs from the publisher's branding.
+Preserve schema-v1 compatibility and additive user columns. Stop on unsupported
+future versions rather than silently resetting the workbook. Optional Python
+helpers are templates, not a required hosted service. No scheduled maintenance,
+publisher credentials, private database, pinned browser version or dated campaign
+is needed to use these skills.
 """
 
 SPECS = {
@@ -293,8 +324,8 @@ automatic transition to Network Builder or Conversation Assistant.
 
 Use the user's actual purpose, audience, tone, offer, approved wording and count.
 Support a single personal message, context-specific reply or a finite campaign.
-Do not install an AI-training offer, dates, sector codes or historical assignments
-from the publisher. For new campaign copy, draft and obtain the concrete content
+Never preload offers, dates, market segments or assignments not provided by the
+current user. For new campaign copy, draft and obtain the concrete content
 decision if not already authorized. Reuse existing authorization and unchanged
 texts when resuming; an internal page/batch needs no new consent.
 
@@ -370,6 +401,9 @@ coverage. Do not visit authors' profiles or do external research for comments.
 5. Before a comment, verify whether the user's own comment exists on this post.
    A partly loaded/sorted list cannot prove absence. When incomplete, use only a
    suitable like or leave a draft. Do not manufacture a reason to comment.
+   In agent execution, commenting is an upgrade after a confirmed or already
+   existing main like on the same post. An unknown like result blocks commenting
+   on that post; never repair it by repeating the like or posting a comment.
 6. In manual mode, populate Feed with decision, reason and exact comment draft.
    For requested agent execution, verify the main post action, journal intent
    and dispatch, activate once and prove its changed state. For comments verify
@@ -400,7 +434,8 @@ def main():
         write(root / "references/workbook.md", WORKBOOK)
         write(root / "references/operating.md", OPERATING)
         write(root / "assets/workbook-schema.json", json.dumps(SCHEMA, indent=2) + "\n")
-        write(root / "agents/openai.yaml", "interface:\n  display_name: " + json.dumps(spec["title"]) + "\n  short_description: " + json.dumps(spec["short"]) + "\n  default_prompt: " + json.dumps(spec["example"]) + "\n")
+        shutil.copyfile(ROOT / 'assets' / 'journey' / slug / 'journey-icon.svg', ROOT / root / 'assets' / 'icon.svg')
+        write(root / "agents/openai.yaml", "interface:\n  display_name: " + json.dumps(spec["title"]) + "\n  short_description: " + json.dumps(spec["short"]) + "\n  default_prompt: " + json.dumps(spec["example"]) + "\n  icon_small: assets/icon.svg\n  icon_large: assets/icon.svg\n")
         (ROOT / root / "scripts").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "tools/create_workbook.py", ROOT / root / "scripts/create_workbook.py")
         write(root / "README.md", f"# {spec['title']}\n\nBy Orly Vlot · v{VERSION} · Independent, open-source skill\n\n{spec['value']}\n\n## Try it\n\n> {spec['example']}\n\n## Example outcome\n\n{spec['demo']}\n\n## Install\n\n[Download this skill]({BASE}/raw/main/downloads/{slug}.zip). Unzip and place the `{slug}` folder in your agent's supported skills directory. For Codex this is `~/.codex/skills/`. For ChatGPT use skill upload where available; availability varies by account. Review the files before installing. [Full instructions]({BASE}#installation).\n\n## What you need\n\nYour own Google Drive/Sheets connection for the private administration. For agent execution, an authorized browser/integration with the necessary capabilities; otherwise the skill prepares work for manual execution. No Sales Navigator or access to the creator's systems. Python/openpyxl is optional for generating an import template.\n\n## How it works\n\nThe skill creates or reuses the versioned eight-tab private workbook, processes its own task, and preserves status/evidence for resuming. Each downloadable package is standalone and interoperable with the other three. [Read the instructions](SKILL.md).\n\n## Execution and limitations\n\nManual preparation is the initial mode. Explicit agent execution requires suitable tools and the user's actual instruction. LinkedIn prohibits third-party website automation; this skill does not provide platform permission, scrape protection or a safe sending quota. Do not use it to bypass restrictions. Sheet coordination is not an atomic exactly-once system. No live LinkedIn actions were used to validate this public release.\n\n[Privacy]({BASE}/blob/main/PRIVACY.md) · [Terms]({BASE}/blob/main/TERMS.md) · [Support]({BASE}/issues) · [License]({BASE}/blob/main/LICENSE)\n\nLinkedIn is a trademark of its owner. This project is not affiliated with or endorsed by LinkedIn, Google or OpenAI.\n")

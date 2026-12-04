@@ -2,3 +2,5 @@ interface:
   display_name: "LinkedIn Feed Assistant"
   short_description: "Engage with relevant professional posts"
   default_prompt: "Use $linkedin-feed-assistant to review these 15 feed posts, suggest relevant likes and write comments only where I have something useful to add."
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg

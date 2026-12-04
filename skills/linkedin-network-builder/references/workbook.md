@@ -42,6 +42,21 @@ template for import if Python/openpyxl is available. It does not authenticate,
 upload to Drive or prove native Sheet creation. Use native connector creation
 instead when the host supports it and its own instructions permit that route.
 
+## Prove that the workbook is being used
+
+Setup is incomplete until the real native Sheet URL, private access, schema marker
+and exact headers have been read back. A local file or a planned tool call is not
+completion. If creation/access fails, report preparation-only and the exact missing
+capability; do not pretend a Sheet exists or perform external LinkedIn actions.
+For every workflow, persist the relevant rows: Network Builder uses Contacts and
+Actions; Contact Researcher uses Research and the reviewed Contacts projection;
+Conversation Assistant uses Campaigns/Messages/Actions; Feed Assistant uses
+Feed/Actions. All four keep Runs checkpoints, including draft-only sessions.
+After each bounded write, read back stable IDs, exact draft/source text, status
+and checkpoint from the same Sheet. Unverified persistence is a storage error,
+not completed administration. Fix it before external actions. End each session
+with the actual Sheet URL and verified counts separated from unsaved proposals.
+
 ## Existing files and edits
 
 Read exact headers and schema version before writes. An unknown newer version,

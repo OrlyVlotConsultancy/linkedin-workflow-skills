@@ -1,0 +1,38 @@
+{
+  "version": "0.1.2",
+  "checked_on": "2026-12-04",
+  "standalone_archives": [
+    {
+      "skill": "linkedin-network-builder",
+      "archive_files": 9,
+      "private_content_scan": "passed",
+      "icon_references_resolve": true,
+      "shared_contract_matches": true
+    },
+    {
+      "skill": "linkedin-contact-researcher",
+      "archive_files": 9,
+      "private_content_scan": "passed",
+      "icon_references_resolve": true,
+      "shared_contract_matches": true
+    },
+    {
+      "skill": "linkedin-conversation-assistant",
+      "archive_files": 9,
+      "private_content_scan": "passed",
+      "icon_references_resolve": true,
+      "shared_contract_matches": true
+    },
+    {
+      "skill": "linkedin-feed-assistant",
+      "archive_files": 9,
+      "private_content_scan": "passed",
+      "icon_references_resolve": true,
+      "shared_contract_matches": true
+    }
+  ],
+  "limitations": [
+    "Checks package content and shared contract; does not execute LinkedIn actions or guarantee every host integration",
+    "Public author/repository attribution and requested visual branding are intentional"
+  ]
+}

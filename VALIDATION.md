@@ -1,5 +1,9 @@
 # Validation evidence — 3 December 2026
 
+For the subsequent version 0.1.2 Sheet, safety, privacy and low-maintenance audit,
+including actual workspace readback and Journey profile icons, see [AUDIT.md](AUDIT.md)
+and the reproducible package results in release-audit.json.
+
 ## Verified locally
 
 - Four generated skill folders pass the skill-creator structure validator.

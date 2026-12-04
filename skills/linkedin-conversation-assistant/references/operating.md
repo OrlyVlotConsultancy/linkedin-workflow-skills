@@ -1,7 +1,7 @@
 # Ordinary LinkedIn: execution and boundaries
 
-No Sales Navigator subscription, /sales/ URL, Navigator list, private CRM, Neon,
-Cloudflare or publisher backend is required. Work with ordinary profile URLs,
+No Sales Navigator subscription, /sales/ URL, Navigator list, private CRM or
+publisher backend is required. Work with ordinary profile URLs,
 company pages, public websites, user-provided exports/text and Messaging/feed.
 Tools remain the user's own authenticated tools; a skill adds no permissions.
 
@@ -35,3 +35,19 @@ temporarily unavailable. State the actual blocker and checkpoint; do not label
 tool trouble as a LinkedIn restriction without platform evidence.
 
 Official policy: https://www.linkedin.com/help/linkedin/answer/a1341543
+
+## Portable and low-maintenance operation
+
+Discover current tool schemas and permissions on first use and after a capability
+change. Inspect current visible UI labels, recipient identity, note limits and
+confirmation behavior; never hardcode selectors, page sizes, sending quotas or
+product-plan assumptions. Recheck platform policy before a new live session,
+reuse that session's result, and refresh after a material notice or access change.
+Use the current user's own purpose, tone, offer, audience and interests. There is
+no default company positioning, sector taxonomy, approved campaign, contact list
+or business account. Never derive such inputs from the publisher's branding.
+Preserve schema-v1 compatibility and additive user columns. Stop on unsupported
+future versions rather than silently resetting the workbook. Optional Python
+helpers are templates, not a required hosted service. No scheduled maintenance,
+publisher credentials, private database, pinned browser version or dated campaign
+is needed to use these skills.

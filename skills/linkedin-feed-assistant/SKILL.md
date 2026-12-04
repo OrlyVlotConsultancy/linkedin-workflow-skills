@@ -5,7 +5,7 @@ description: "Review ordinary LinkedIn feed posts, select relevant likes and dra
 
 # LinkedIn Feed Assistant
 
-Version 0.1.1. Make professional feed engagement deliberate, with relevant likes and specific comments instead of generic praise or engagement bait.
+Version 0.1.2. Make professional feed engagement deliberate, with relevant likes and specific comments instead of generic praise or engagement bait.
 
 Read [workbook setup and journal](references/workbook.md) before the first Sheet operation, and [execution boundaries](references/operating.md) before LinkedIn interaction. Create or reuse the user's private Google Sheet; the workbook is the administration, not a LinkedIn API.
 
@@ -37,6 +37,9 @@ coverage. Do not visit authors' profiles or do external research for comments.
 5. Before a comment, verify whether the user's own comment exists on this post.
    A partly loaded/sorted list cannot prove absence. When incomplete, use only a
    suitable like or leave a draft. Do not manufacture a reason to comment.
+   In agent execution, commenting is an upgrade after a confirmed or already
+   existing main like on the same post. An unknown like result blocks commenting
+   on that post; never repair it by repeating the like or posting a comment.
 6. In manual mode, populate Feed with decision, reason and exact comment draft.
    For requested agent execution, verify the main post action, journal intent
    and dispatch, activate once and prove its changed state. For comments verify

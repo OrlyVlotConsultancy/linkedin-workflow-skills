@@ -27,7 +27,7 @@ completed workspace/profile delivery. The earlier preparation is retained below
 as history, not as unfinished required work.
 
 Four skills-only plugin draft archives are in `downloads/plugins/`. They include
-the corresponding skill and the shared square PNG listing/composer icon. They
+the corresponding skill and its square PNG listing/composer icon. They
 are **not submitted, approved, published or verified installable listings**.
 The creator selected Orly Vlot as publisher and the 27 EU countries on 4 December
 2026. These choices are included in each draft archive; the developer name is

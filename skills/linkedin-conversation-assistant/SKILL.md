@@ -5,7 +5,7 @@ description: "Prepare or execute authorized personal LinkedIn messages and campa
 
 # LinkedIn Conversation Assistant
 
-Version 0.1.1. Prepare and track relevant personal messages and finite A/B campaigns while preserving conversation context and preventing accidental repeat sends.
+Version 0.1.2. Prepare and track relevant personal messages and finite A/B campaigns while preserving conversation context and preventing accidental repeat sends.
 
 Read [workbook setup and journal](references/workbook.md) before the first Sheet operation, and [execution boundaries](references/operating.md) before LinkedIn interaction. Create or reuse the user's private Google Sheet; the workbook is the administration, not a LinkedIn API.
 
@@ -13,8 +13,8 @@ Read [workbook setup and journal](references/workbook.md) before the first Sheet
 
 Use the user's actual purpose, audience, tone, offer, approved wording and count.
 Support a single personal message, context-specific reply or a finite campaign.
-Do not install an AI-training offer, dates, sector codes or historical assignments
-from the publisher. For new campaign copy, draft and obtain the concrete content
+Never preload offers, dates, market segments or assignments not provided by the
+current user. For new campaign copy, draft and obtain the concrete content
 decision if not already authorized. Reuse existing authorization and unchanged
 texts when resuming; an internal page/batch needs no new consent.
 

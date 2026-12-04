@@ -1,6 +1,14 @@
 # Suite icon
 
-`suite-icon.png` is the shared listing/composer icon for the four draft plugins.
+`suite-icon.png` is the historical shared icon from the initial draft plugins.
+Version 0.1.2 uses four distinct Journey workflow icons in `journey/`, generated
+from native SVG with `tools/make_journey_icons.mjs`. Each standalone skill uses
+`assets/icon.svg`; optional plugin drafts use the corresponding square PNG.
+The original shared icon is retained as source history.
+
+## Historical generated icon
+
+The historical PNG
 It is a real 1254 x 1254 PNG, below 5 MiB. Its opaque ivory background preserves
 the same contrast against light and dark application surfaces. No optional
 dark-specific asset or brand-color override is required or included.

@@ -2,3 +2,5 @@ interface:
   display_name: "LinkedIn Network Builder"
   short_description: "Build a relevant professional network"
   default_prompt: "Use $linkedin-network-builder to set up my Google Sheet and prepare 12 relevant connection invitations from this list, without Sales Navigator."
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg

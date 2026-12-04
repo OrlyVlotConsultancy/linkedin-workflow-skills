@@ -1,6 +1,6 @@
 # LinkedIn Conversation Assistant
 
-By Orly Vlot · v0.1.1 · Independent, open-source skill
+By Orly Vlot · v0.1.2 · Independent, open-source skill
 
 Prepare and track relevant personal messages and finite A/B campaigns while preserving conversation context and preventing accidental repeat sends.
 

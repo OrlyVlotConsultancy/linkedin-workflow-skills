@@ -1,6 +1,6 @@
 {
   "verified_on": "2026-12-04",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "public_skill_pages": 4,
   "unauthenticated_zip_hash_matches": 4,
   "listing_policy_and_support_urls": "HTTP 200 and expected content markers verified without credentials",
@@ -8,6 +8,9 @@
   "chatgpt_submission_state": "not submitted; official directory not requested",
   "workspace_skills_uploaded_and_installed": 4,
   "workspace_profile_showcase_cards_verified_after_reload": 4,
+  "workspace_runtime_files_reopened_and_verified": 4,
+  "journey_icons_visually_verified_on_profile": 4,
+  "synthetic_workflow_storage_roundtrips": 4,
   "workspace_access": "All workspace members, confirmed by Publish and save dialog",
   "external_distribution": "Four public GitHub pages and standalone ZIPs",
   "native_sheet_proof": "Private owner-only native Sheet, eight header arrays, seven native data tables, visible action dropdown, synthetic journal roundtrip and literal source-text readback",
