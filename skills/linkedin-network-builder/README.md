@@ -1,6 +1,6 @@
 # LinkedIn Network Builder
 
-By Orly Vlot · v0.1.2 · Independent, open-source skill
+By Orly Vlot · v0.1.3 · Independent, open-source skill
 
 Turn a chosen audience into an organized invitation workflow with exact notes, duplicate checks and an auditable action log.
 

@@ -31,7 +31,7 @@ def main():
             ui=yaml.safe_load(z.read(slug+'/agents/openai.yaml'))['interface']
             for field in ['icon_small','icon_large']:
                 assert slug+'/'+ui[field] in names
-            for rel in ['references/workbook.md','references/operating.md','assets/workbook-schema.json']:
+            for rel in ['references/workbook.md','references/operating.md','references/onboarding.md','assets/workbook-schema.json']:
                 digest=hashlib.sha256(z.read(slug+'/'+rel)).hexdigest()
                 if rel in common: assert common[rel]==digest, 'Cross-skill contract drift'
                 common[rel]=digest
@@ -39,6 +39,10 @@ def main():
             op=z.read(slug+'/references/operating.md').decode()
             assert '## Prove that the workbook is being used' in wb
             assert '## Portable and low-maintenance operation' in op
+            onboarding=z.read(slug+'/references/onboarding.md').decode()
+            assert '## Connect the user' in onboarding and '## Enable a supported browser' in onboarding
+            assert '## Help with LinkedIn sign-in' in onboarding
+            assert 'references/onboarding.md' in z.read(slug+'/SKILL.md').decode()
             result.append({'skill':slug,'archive_files':len(names),'private_content_scan':'passed','icon_references_resolve':True,'shared_contract_matches':True})
     report={'version':VERSION,'checked_on':'2026-12-04','standalone_archives':result,'limitations':['Checks package content and shared contract; does not execute LinkedIn actions or guarantee every host integration','Public author/repository attribution and requested visual branding are intentional']}
     (ROOT/'release-audit.json').write_text(json.dumps(report,indent=2)+'\n')

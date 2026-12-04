@@ -1,5 +1,21 @@
 # Portability and safety audit — version 0.1.2
 
+## First-use guidance added in version 0.1.3
+
+All four packages now include references/onboarding.md and link to it from their
+main instructions before the first task or when access is missing. The guide
+checks actual tool capabilities, helps connect the user's Google Drive/Sheets,
+resolves the intended Google account and write access, guides supported browser
+setup and LinkedIn sign-in, and verifies access after the user finishes. It does
+not assume existing connections, request secrets in chat, invent host settings,
+test setup by sending messages or bypass challenges. Unsupported browser hosts
+retain manual preparation, and missing Sheet access is reported honestly.
+
+The saved guide and main entry point were reopened and read back for all four
+existing workspace skills. Release scans verify the guide is present and
+identical across all four standalone ZIPs. This checks instructions and package
+integration; it is not an end-to-end OAuth/onboarding test across every host.
+
 Checked 4 December 2026. All four public skills and their existing workspace
 copies were reviewed and updated. Existing workspace identities, permissions,
 workflow scope and profile selections were preserved.

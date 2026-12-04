@@ -4,6 +4,10 @@ Read this before creating or changing a workbook. The machine-readable layout is
 `../assets/workbook-schema.json`. All four skills use the same eight tabs and IDs.
 Each ZIP includes its own copy; installing the other three is unnecessary.
 
+If Drive/Sheets is not connected or access is unclear, follow
+`onboarding.md` first. Help the user complete the missing setup instead of
+assuming an installed skill already has Drive access.
+
 ## First use: create a real private Google Sheet
 
 1. Discover the user's available Google Drive/Sheets connector and its actual tool

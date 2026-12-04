@@ -10,7 +10,7 @@ import hashlib
 
 ROOT = Path(__file__).resolve().parent
 BASE = "https://github.com/OrlyVlotConsultancy/linkedin-workflow-skills"
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 
 TABS = {
     "Settings": ["key", "value", "updated_at"],
@@ -44,6 +44,10 @@ WORKBOOK = """# Workbook contract v1
 Read this before creating or changing a workbook. The machine-readable layout is
 `../assets/workbook-schema.json`. All four skills use the same eight tabs and IDs.
 Each ZIP includes its own copy; installing the other three is unnecessary.
+
+If Drive/Sheets is not connected or access is unclear, follow
+`onboarding.md` first. Help the user complete the missing setup instead of
+assuming an installed skill already has Drive access.
 
 ## First use: create a real private Google Sheet
 
@@ -183,6 +187,10 @@ No Sales Navigator subscription, /sales/ URL, Navigator list, private CRM or
 publisher backend is required. Work with ordinary profile URLs,
 company pages, public websites, user-provided exports/text and Messaging/feed.
 Tools remain the user's own authenticated tools; a skill adds no permissions.
+
+Read `onboarding.md` for first-use setup. Check whether browser tools are actually
+enabled and whether the selected session is signed in. If not, help the user
+enable the supported browser connection and complete sign-in before proceeding.
 
 LinkedIn prohibits third-party browser automation and scraping. Read the current
 policy before live agent execution and explain the practical account risk without
@@ -421,6 +429,89 @@ the user requests a separate task outside this skill's scope.
 },
 }
 
+ONBOARDING = """# First-use setup: help the user connect their tools
+
+Do not assume the user has connected Google Drive, enabled browser control,
+installed a browser extension, granted file-write access or signed in to LinkedIn.
+Installing this skill does none of these things. Use this guide before the first
+task and whenever access changes. Reuse working connections and completed setup.
+
+## Start with a brief readiness check
+
+Discover the host's actual tools and their schemas. Check the requested workflow,
+Drive/Sheets read-and-write capabilities, and browser availability only where the
+task needs it. Say what already works and the next missing step in plain language.
+Help with one missing dependency at a time; do not dump a technical checklist or
+require browser setup for work that can use supplied text and manual preparation.
+Keep the user's original scope and authorization while helping with setup.
+
+## Connect the user's Google Drive and Sheets
+
+1. If no suitable connection exists, use the host's connection-discovery or
+   connection-setup tools when available. Otherwise, guide the user through the
+   host's current Plugins, Apps, Connections or integrations settings, finding
+   Google Drive/Sheets and choosing Connect. Verify the real current labels in
+   the host UI or its official help; never invent a button, tool or settings URL.
+2. Explain why access is needed: create and maintain a private Sheet in the user's
+   own Drive. The skill does not need the publisher's account or private systems.
+   Let the user choose the intended Google account and complete Google's sign-in,
+   consent and any required verification in the supported secure flow. Never ask
+   for passwords, tokens, cookies or recovery codes in chat, and never broaden
+   permissions silently. Apply the host's approval requirements at that step.
+3. If several connected accounts could fit and the intended one is unclear, ask
+   which to use. Check the chosen account and available creation/update tools;
+   a connection that can only search or read is not proof of Sheet write access.
+   Help resolve the actual missing write permission using supported settings.
+4. After the user finishes, rediscover the tools and continue workbook.md. Verify
+   the real native Sheet, private access, headers and saved settings by readback.
+   If access remains unavailable, explain the exact missing capability and offer
+   an import template or drafts as preparation only. Do not claim a Drive Sheet
+   exists, collect live personal records in an unverified destination or perform
+   LinkedIn actions without the required durable administration.
+
+## Enable a supported browser when needed
+
+If the task needs live LinkedIn access and no browser control is available, help
+the user enable the browser/computer-use connection supported by their host. Use
+an available setup tool or current official instructions. If the host requires
+an extension or pairing step, guide the user to the official supported extension
+and let them complete the required installation, permissions and pairing.
+Do not assume Chrome, a specific menu path, a paid plan or a particular extension.
+Verify that an actual browser/tab is available after setup; saying it was enabled
+is not confirmation. Do not substitute hidden endpoints or session credentials.
+
+If this host cannot provide browser control, say so and keep helping: use supplied
+profile/post/conversation text and exports for research/drafts, then provide exact
+links and text for manual actions. Do not imply that changing a toggle can grant
+a capability the host does not support. Browser access is separate from permission
+to execute external actions; retain the user's chosen manual/agent mode.
+
+## Help with LinkedIn sign-in
+
+Open ordinary LinkedIn in the selected authorized browser session when needed.
+If signed out, explain the next visible login step and hand control to the user
+through the host's supported takeover flow when available. Let them enter their
+credentials and complete MFA, passkeys or security checks in the secure browser.
+Never request secrets in chat or bypass a challenge. If takeover is unsupported,
+give short instructions for signing in directly in that session and ask them to
+return when done. Do not continue browser work while user control is pending.
+
+When control returns, verify the current visible session and the acting account
+from its existing account menu or supplied identity; do not visit the user's own
+profile solely to check this. Confirm the account matches the workbook. A security
+challenge or account restriction is a platform stop, not an ordinary missing
+connection to work around. Never change accounts to evade a restriction.
+
+## Resume the task
+
+Resume at the saved selection/checkpoint after verifying the missing dependency.
+Do not restart the campaign or request duplicate authorization for unchanged work.
+If a verified workbook exists, record setup gaps and the resume point in Runs.
+If none exists yet, give a concise handoff without pretending it was logged.
+Distinguish connected, browser-enabled, signed-in, prepared and externally executed
+states. No invitation, message, like or comment is sent merely to test setup.
+"""
+
 def write(path, text):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -429,10 +520,11 @@ def write(path, text):
 def main():
     for slug, spec in SPECS.items():
         root = Path("skills") / slug
-        skill = f"---\nname: {slug}\ndescription: {json.dumps(spec['description'])}\n---\n\n# {spec['title']}\n\nVersion {VERSION}. {spec['value']}\n\nRead [workbook setup and journal](references/workbook.md) before the first Sheet operation, and [execution boundaries](references/operating.md) before LinkedIn interaction. Create or reuse the user's private Google Sheet; the workbook is the administration, not a LinkedIn API.\n\n" + spec["body"]
+        skill = f"---\nname: {slug}\ndescription: {json.dumps(spec['description'])}\n---\n\n# {spec['title']}\n\nVersion {VERSION}. {spec['value']}\n\nStart with [connection and sign-in setup](references/onboarding.md) before the first task or when access is missing. Do not assume Drive, browser control or LinkedIn sign-in is ready; help the user complete the missing setup.\n\nRead [workbook setup and journal](references/workbook.md) before the first Sheet operation, and [execution boundaries](references/operating.md) before LinkedIn interaction. Create or reuse the user's private Google Sheet; the workbook is the administration, not a LinkedIn API.\n\n" + spec["body"]
         write(root / "SKILL.md", skill)
         write(root / "references/workbook.md", WORKBOOK)
         write(root / "references/operating.md", OPERATING)
+        write(root / "references/onboarding.md", ONBOARDING)
         write(root / "assets/workbook-schema.json", json.dumps(SCHEMA, indent=2) + "\n")
         shutil.copyfile(ROOT / 'assets' / 'journey' / slug / 'journey-icon.svg', ROOT / root / 'assets' / 'icon.svg')
         write(root / "agents/openai.yaml", "interface:\n  display_name: " + json.dumps(spec["title"]) + "\n  short_description: " + json.dumps(spec["short"]) + "\n  default_prompt: " + json.dumps(spec["example"]) + "\n  icon_small: assets/icon.svg\n  icon_large: assets/icon.svg\n")

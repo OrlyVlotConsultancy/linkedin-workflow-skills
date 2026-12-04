@@ -5,6 +5,10 @@ publisher backend is required. Work with ordinary profile URLs,
 company pages, public websites, user-provided exports/text and Messaging/feed.
 Tools remain the user's own authenticated tools; a skill adds no permissions.
 
+Read `onboarding.md` for first-use setup. Check whether browser tools are actually
+enabled and whether the selected session is signed in. If not, help the user
+enable the supported browser connection and complete sign-in before proceeding.
+
 LinkedIn prohibits third-party browser automation and scraping. Read the current
 policy before live agent execution and explain the practical account risk without
 claiming a safe rate. Default to preparing work for human execution. When the user

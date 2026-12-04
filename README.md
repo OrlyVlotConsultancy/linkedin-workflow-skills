@@ -1,7 +1,7 @@
 # LinkedIn Workflow Skills
 
 Four open-source agent skills by **Orly Vlot** for ordinary LinkedIn accounts,
-with a private Google Sheet in the user's own Drive. Version 0.1.2.
+with a private Google Sheet in the user's own Drive. Version 0.1.3.
 
 | Skill | What it helps you do | Download |
 | --- | --- | --- |
