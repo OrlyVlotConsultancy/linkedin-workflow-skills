@@ -9,7 +9,6 @@
   "public_directory_listings": false,
   "remaining": [
     "Verify publisher identity and country targeting with creator",
-    "Verify all listing URL content without login",
     "Validate saved portal metadata and complete user-only attestations",
     "Obtain and verify actual public publication status"
   ]

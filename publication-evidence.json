@@ -1,0 +1,11 @@
+{
+  "verified_on": "2026-12-04",
+  "version": "0.1.1",
+  "public_skill_pages": 4,
+  "unauthenticated_zip_hash_matches": 4,
+  "listing_policy_and_support_urls": "HTTP 200 and expected content markers verified without credentials",
+  "chatgpt_public_listings": 0,
+  "chatgpt_submission_state": "not submitted",
+  "native_sheet_proof": "Private owner-only native Sheet, eight header arrays, seven native data tables, visible action dropdown, synthetic journal roundtrip and literal source-text readback",
+  "linkedin_live_execution_tested": false
+}

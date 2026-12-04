@@ -53,3 +53,11 @@ without credentials and their SHA-256 hashes matched downloads/sha256.json.
 Reproduce this check with `python tools/verify_public.py`.
 
 No live LinkedIn invitations, messages, likes or comments were performed for this release. No claim is made that LinkedIn allows browser automation. Instruction tests and workbook tests do not establish atomic concurrency or exactly-once execution.
+
+## Release 0.1.1 readback — 4 December 2026
+
+Repeated anonymous checks confirmed all four public page titles and all four
+download hashes. Privacy, terms and support URLs returned HTTP 200 with their
+expected content markers. The four plugin drafts contain the actual 1254-square
+PNG and both icon references resolve inside each archive. They remain unsubmitted.
+See publication-evidence.json and PUBLICATION.md for the exact distribution state.

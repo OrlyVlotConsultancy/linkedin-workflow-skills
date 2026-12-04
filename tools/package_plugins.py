@@ -1,10 +1,11 @@
 """Build skills-only ChatGPT draft packages; not a public submission claim.
 
-Run after build.py. Publisher verification, country targeting and icons are
+Run after build.py. Publisher verification and country targeting are
 tracked separately in publication-readiness.json until actually completed.
 """
 import json
 import sys
+import struct
 import zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +20,10 @@ TITLES = {
 }
 
 def main():
+    icon = (ROOT/'assets'/'suite-icon.png').read_bytes()
+    assert icon[:8] == b'\x89PNG\r\n\x1a\n'
+    width, height = struct.unpack('>II', icon[16:24])
+    assert 256 <= width <= 4096 and width == height and len(icon) <= 5*1024*1024
     output = ROOT/'downloads'/'plugins'
     output.mkdir(parents=True, exist_ok=True)
     inventory = []
@@ -66,6 +71,8 @@ def main():
         with zipfile.ZipFile(archive) as z:
             assert z.testzip() is None
             assert json.loads(z.read('plugin.json')) == manifest
+            assert z.read(interface['logo']) == icon
+            assert z.read(interface['composerIcon']) == icon
         inventory.append(archive.name)
     readiness = {'packages':inventory, 'state':'draft_not_submission_ready',
                  'public_directory_listings':False,
@@ -73,6 +80,11 @@ def main():
                               'Verify all listing URL content without login',
                               'Validate saved portal metadata and complete user-only attestations',
                               'Obtain and verify actual public publication status']}
+    evidence_path = ROOT/'publication-evidence.json'
+    if evidence_path.exists():
+        evidence = json.loads(evidence_path.read_text())
+        if evidence.get('version') == VERSION and evidence.get('listing_policy_and_support_urls'):
+            readiness['remaining'].remove('Verify all listing URL content without login')
     (ROOT/'publication-readiness.json').write_text(json.dumps(readiness,indent=2)+'\n')
     print(json.dumps(readiness))
 
