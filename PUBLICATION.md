@@ -7,7 +7,24 @@ They are portable instructions for a compatible agent with the user's own
 Google Drive/Sheets connection. Sales Navigator is neither required nor used.
 Each page explains installation, examples, execution limits and dependencies.
 
-## ChatGPT directory preparation
+## ChatGPT workspace and profile — completed 4 December 2026
+
+All four standalone skill ZIPs were uploaded through Skills > Add > Upload from
+your computer. Each returned Skill uploaded and appeared in both Installed and
+Created by me. All four were selected in the profile showcase and saved using
+Publish and save. The confirmation explicitly granted access to all workspace
+members. Reloading the profile showed the four named skill cards.
+
+This is workspace distribution and a workspace profile showcase. It does not
+make the skills publicly installable by people outside the workspace. The four
+GitHub pages and ZIPs remain the public download route for an external audience.
+
+## Optional official directory drafts — not requested
+
+The creator clarified that official directory publication is not wanted. No
+billing setup, identity verification or store submission is needed for the
+completed workspace/profile delivery. The earlier preparation is retained below
+as history, not as unfinished required work.
 
 Four skills-only plugin draft archives are in `downloads/plugins/`. They include
 the corresponding skill and the shared square PNG listing/composer icon. They
@@ -17,7 +34,7 @@ The creator selected Orly Vlot as publisher and the 27 EU countries on 4 Decembe
 not proof of a verified publisher identity.
 No remote MCP server or publisher data service is included.
 
-Before a public submission:
+Only if a future official directory submission is requested:
 
 1. Verify that the saved portal identity is Orly Vlot and the targeting is exactly
    the 27 EU countries from publication-config.json.

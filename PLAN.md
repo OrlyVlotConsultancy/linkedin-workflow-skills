@@ -9,7 +9,7 @@ Owner: Orly Vlot. Language: English. Target: ordinary LinkedIn accounts; Sales N
 3. Preserve real task execution: invitations, evidence-based contact research, exact personal messages, and relevant feed reactions/comments. Support the actual tools available to the user's agent; clearly distinguish preparation, human execution and verified agent execution. Do not promise LinkedIn permission or account safety.
 4. One versioned workbook contract shared by all four; stable identities, suppression, exact-text snapshots, durable intent and unknown-result protection.
 5. Public English pages with examples, installation steps, dependency disclosures, limitations, and downloadable standalone ZIPs. Four publicly verified URLs are the marketing deliverable.
-6. Prepare ChatGPT distribution using current plugin formats. Verify actual public availability separately from a private upload or review submission. Do not advertise a new custom GPT Store listing when the account cannot create one.
+6. Import the four standalone skills into the creator's ChatGPT workspace and feature them on the workspace profile. The user clarified on 4 December that official directory publication is not requested. Distinguish workspace access from the public GitHub downloads.
 7. Test skill structure, packages, workbook generation, cross-skill compatibility and realistic recovery scenarios. Use synthetic data only. Do not contact LinkedIn members during product development.
 
 ## Execution order
@@ -21,8 +21,8 @@ Owner: Orly Vlot. Language: English. Target: ordinary LinkedIn accounts; Sales N
 - [x] Run technical and independent behavioral checks; fix findings.
 - [x] Prove private native Google Sheet creation, exact headers, dropdowns and synthetic state roundtrip; inspect populated tabs visually.
 - [x] Publish and independently read back GitHub pages and downloads.
-- [ ] Prepare/verify ChatGPT public distribution and identify any user-only publisher steps.
-- [ ] Audit every acceptance item, report the four links and exact publication status.
+- [x] Import all four skills into the workspace and verify Installed/Created by me entries and the four saved profile showcase cards after reload.
+- [x] Audit every acceptance item; four public GitHub pages/downloads and workspace profile showcase are delivered. See COMPLETION.md.
 
 ## Publication facts checked 3 December 2026
 

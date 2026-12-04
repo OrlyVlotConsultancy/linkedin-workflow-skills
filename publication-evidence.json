@@ -5,7 +5,11 @@
   "unauthenticated_zip_hash_matches": 4,
   "listing_policy_and_support_urls": "HTTP 200 and expected content markers verified without credentials",
   "chatgpt_public_listings": 0,
-  "chatgpt_submission_state": "not submitted",
+  "chatgpt_submission_state": "not submitted; official directory not requested",
+  "workspace_skills_uploaded_and_installed": 4,
+  "workspace_profile_showcase_cards_verified_after_reload": 4,
+  "workspace_access": "All workspace members, confirmed by Publish and save dialog",
+  "external_distribution": "Four public GitHub pages and standalone ZIPs",
   "native_sheet_proof": "Private owner-only native Sheet, eight header arrays, seven native data tables, visible action dropdown, synthetic journal roundtrip and literal source-text readback",
   "linkedin_live_execution_tested": false
 }

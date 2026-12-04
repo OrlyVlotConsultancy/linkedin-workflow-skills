@@ -461,6 +461,11 @@ restriction stops LinkedIn actions. [LinkedIn's policy](https://www.linkedin.com
 
 ## ChatGPT distribution
 
+The four standalone skills have also been uploaded to the creator's ChatGPT
+workspace and featured on its workspace profile. Workspace members can access
+those copies; external users should use the four public GitHub downloads.
+Official directory publication is not part of this delivery.
+
 Downloadable skills are the public portable delivery. ChatGPT skills availability
 and sharing depend on the account/workspace. A private plugin upload or an
 unreviewed package is **not** a public directory listing. OpenAI is retiring

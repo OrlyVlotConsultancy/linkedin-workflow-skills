@@ -92,6 +92,10 @@ def main():
         evidence = json.loads(evidence_path.read_text())
         if evidence.get('version') == VERSION and evidence.get('listing_policy_and_support_urls'):
             readiness['remaining'].remove('Verify all listing URL content without login')
+    if not publication_config.get('official_directory_requested', True):
+        readiness['state'] = 'official_directory_not_requested'
+        readiness['draft_requirements_if_requested'] = readiness.pop('remaining')
+        readiness['remaining'] = []
     (ROOT/'publication-readiness.json').write_text(json.dumps(readiness,indent=2)+'\n')
     print(json.dumps(readiness))
 
