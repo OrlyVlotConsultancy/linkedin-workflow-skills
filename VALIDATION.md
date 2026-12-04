@@ -23,7 +23,6 @@ shared schema/instructions and packages rebuilt. No external actions were used.
 
 ## Still to verify
 
-- Native dropdown behavior, visual layout and synthetic action-state roundtrip.
 - ChatGPT plugin packaging, publication review and actual public installation links.
 
 ## Native Google Sheets trial
@@ -33,9 +32,18 @@ native Google Sheets conversion. Readback confirmed all eight exact tab names,
 all header arrays, schema version 1, manual execution mode and frozen headers.
 Drive metadata confirmed shared=false and only the creator as owner. No real
 contacts or messages were included. The private file identity and raw header
-readback are retained outside published files. Visual and dropdown verification
-remain separate, incomplete checks. Import selected a different locale/timezone
-from Settings, so those need explicit reconciliation before execution testing.
+readback are retained outside published files. Seven native data tables and their
+dropdown column definitions were created and read back. The Actions dropdown was
+opened in Google Sheets and all six expected states were visible. Visual checks
+covered Settings, Actions and Research, including horizontal navigation to state.
+Import locale/timezone defaults were explicitly corrected to en_US and
+Europe/Amsterdam. The instructions now require explicit reconciliation.
+
+A synthetic action retained the same ID and single row through intent,
+dispatching and unknown, with a readback after every transition. No external
+action was attempted. A formula-looking Research value was written as stringValue
+and read back as the literal =1+1, not a formula or numeric result. This proves
+storage roundtrip, not browser execution recovery or atomic concurrency.
 
 ## Public release readback
 

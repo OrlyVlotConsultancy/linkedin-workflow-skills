@@ -1,6 +1,6 @@
 # LinkedIn Contact Researcher
 
-By Orly Vlot · v0.1.0 · Independent, open-source skill
+By Orly Vlot · v0.1.1 · Independent, open-source skill
 
 Build an evidence-based professional contact list without confusing a job title with ownership or treating unknown facts as false.
 

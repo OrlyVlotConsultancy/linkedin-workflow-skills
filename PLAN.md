@@ -17,9 +17,9 @@ Owner: Orly Vlot. Language: English. Target: ordinary LinkedIn accounts; Sales N
 - [x] Inspect original skills and current publication documentation.
 - [x] Choose English naming with the user.
 - [x] Implement portable skills and shared workbook contract.
-- [ ] Produce standalone downloads and skills-only plugin packages. Standalone ZIPs complete; plugin packages remain.
+- [x] Produce standalone downloads and draft skills-only plugin packages. Submission readiness remains separate.
 - [x] Run technical and independent behavioral checks; fix findings.
-- [ ] Prove a private native Google Sheet can be created and read back.
+- [x] Prove private native Google Sheet creation, exact headers, dropdowns and synthetic state roundtrip; inspect populated tabs visually.
 - [x] Publish and independently read back GitHub pages and downloads.
 - [ ] Prepare/verify ChatGPT public distribution and identify any user-only publisher steps.
 - [ ] Audit every acceptance item, report the four links and exact publication status.

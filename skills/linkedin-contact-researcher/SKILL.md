@@ -5,7 +5,7 @@ description: "Verify identity, connection evidence and task-relevant professiona
 
 # LinkedIn Contact Researcher
 
-Version 0.1.0. Build an evidence-based professional contact list without confusing a job title with ownership or treating unknown facts as false.
+Version 0.1.1. Build an evidence-based professional contact list without confusing a job title with ownership or treating unknown facts as false.
 
 Read [workbook setup and journal](references/workbook.md) before the first Sheet operation, and [execution boundaries](references/operating.md) before LinkedIn interaction. Create or reuse the user's private Google Sheet; the workbook is the administration, not a LinkedIn API.
 

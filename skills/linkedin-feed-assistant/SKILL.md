@@ -5,7 +5,7 @@ description: "Review ordinary LinkedIn feed posts, select relevant likes and dra
 
 # LinkedIn Feed Assistant
 
-Version 0.1.0. Make professional feed engagement deliberate, with relevant likes and specific comments instead of generic praise or engagement bait.
+Version 0.1.1. Make professional feed engagement deliberate, with relevant likes and specific comments instead of generic praise or engagement bait.
 
 Read [workbook setup and journal](references/workbook.md) before the first Sheet operation, and [execution boundaries](references/operating.md) before LinkedIn interaction. Create or reuse the user's private Google Sheet; the workbook is the administration, not a LinkedIn API.
 

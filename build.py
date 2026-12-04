@@ -10,7 +10,7 @@ import hashlib
 
 ROOT = Path(__file__).resolve().parent
 BASE = "https://github.com/OrlyVlotConsultancy/linkedin-workflow-skills"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 TABS = {
     "Settings": ["key", "value", "updated_at"],
@@ -61,7 +61,12 @@ Each ZIP includes its own copy; installing the other three is unnecessary.
    Discover native create/update tools; never invent their parameters.
 4. Create all tabs with exactly the schema's headers, freeze header rows, enable
    filters and dropdowns using `enums`, wrap text, and keep source/message columns
-   wide enough to inspect. Seed only Settings. Do not seed invented contacts.
+   wide enough to inspect. On new native Sheets, use native tables with dropdown
+   column types when supported; inspect existing tables before adding any. Extend
+   table and validation ranges as rows grow. Seed only Settings, never contacts.
+   Explicitly reconcile the spreadsheet locale/timezone after import; do not
+   assume import preserved them. Store timestamps as ISO 8601 UTC strings ending
+   in Z, independent of display locale. Preserve an existing user's preferences.
 5. Store the real account profile URL from user input or an already-visible
    account menu; no own-profile visit is needed. Leave it empty while unknown and
    do preparation only. Default execution mode is `manual`; an explicit user

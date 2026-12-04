@@ -30,6 +30,8 @@ def main():
             'longDescription': spec['value'] + ' Uses your own private Google Sheet. Ordinary LinkedIn only; Sales Navigator is not required. Manual preparation is the initial mode; external execution depends on your tools and permissions. LinkedIn prohibits third-party website automation. No publisher CRM or hosted data collection.',
             'developerName': 'Orly Vlot', 'category': 'Productivity',
             'capabilities': [],
+            'logo': 'assets/suite-icon.png',
+            'composerIcon': 'assets/suite-icon.png',
             'defaultPrompt': 'Set up my private LinkedIn workspace and help me '+{
                 'linkedin-network-builder':'prepare relevant connection invitations.',
                 'linkedin-contact-researcher':'research selected professional contacts.',
@@ -57,6 +59,7 @@ def main():
         with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
             z.writestr('plugin.json',json.dumps(manifest,indent=2))
             z.write(ROOT/'LICENSE','LICENSE')
+            z.write(ROOT/'assets'/'suite-icon.png','assets/suite-icon.png')
             for f in sorted((ROOT/'skills'/slug).rglob('*')):
                 if f.is_file() and '__pycache__' not in f.parts:
                     z.write(f, 'skills/'+slug+'/'+f.relative_to(ROOT/'skills'/slug).as_posix())
@@ -67,7 +70,6 @@ def main():
     readiness = {'packages':inventory, 'state':'draft_not_submission_ready',
                  'public_directory_listings':False,
                  'remaining':['Verify publisher identity and country targeting with creator',
-                              'Generate and inspect required icons',
                               'Verify all listing URL content without login',
                               'Validate saved portal metadata and complete user-only attestations',
                               'Obtain and verify actual public publication status']}

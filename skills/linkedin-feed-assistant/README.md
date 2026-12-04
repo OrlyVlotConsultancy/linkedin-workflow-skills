@@ -1,6 +1,6 @@
 # LinkedIn Feed Assistant
 
-By Orly Vlot · v0.1.0 · Independent, open-source skill
+By Orly Vlot · v0.1.1 · Independent, open-source skill
 
 Make professional feed engagement deliberate, with relevant likes and specific comments instead of generic praise or engagement bait.
 
