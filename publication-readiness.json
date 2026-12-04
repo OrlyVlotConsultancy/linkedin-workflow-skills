@@ -7,8 +7,10 @@
   ],
   "state": "draft_not_submission_ready",
   "public_directory_listings": false,
+  "publisher_name": "Orly Vlot",
+  "country_scope": "EU",
   "remaining": [
-    "Verify publisher identity and country targeting with creator",
+    "Verify Orly Vlot publisher identity and EU targeting in saved portal draft",
     "Validate saved portal metadata and complete user-only attestations",
     "Obtain and verify actual public publication status"
   ]

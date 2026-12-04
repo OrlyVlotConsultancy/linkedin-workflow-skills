@@ -20,6 +20,12 @@ TITLES = {
 }
 
 def main():
+    publication_config = json.loads((ROOT/'publication-config.json').read_text())
+    publisher = publication_config['publisher_name']
+    countries = publication_config['countries']
+    assert publisher == 'Orly Vlot'
+    assert len(countries) == len(set(countries)) == 27
+    assert all(len(code) == 2 and code.isupper() for code in countries)
     icon = (ROOT/'assets'/'suite-icon.png').read_bytes()
     assert icon[:8] == b'\x89PNG\r\n\x1a\n'
     width, height = struct.unpack('>II', icon[16:24])
@@ -33,7 +39,7 @@ def main():
         interface = {
             'displayName': title, 'shortDescription': subtitle,
             'longDescription': spec['value'] + ' Uses your own private Google Sheet. Ordinary LinkedIn only; Sales Navigator is not required. Manual preparation is the initial mode; external execution depends on your tools and permissions. LinkedIn prohibits third-party website automation. No publisher CRM or hosted data collection.',
-            'developerName': 'Orly Vlot', 'category': 'Productivity',
+            'developerName': publisher, 'category': 'Productivity',
             'capabilities': [],
             'logo': 'assets/suite-icon.png',
             'composerIcon': 'assets/suite-icon.png',
@@ -52,12 +58,12 @@ def main():
         manifest = {
             '$schema':'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
             'name':slug, 'version':VERSION, 'description':spec['value'],
-            'author':{'name':'Orly Vlot'}, 'license':'MIT', 'homepage':interface['websiteURL'],
+            'author':{'name':publisher}, 'license':'MIT', 'homepage':interface['websiteURL'],
             'repository':BASE,
             'extensions':{'com.openai':{
                 'interface':interface,
                 'review':{'prompts':[spec['example']], 'commerce':False},
-                'publication':{'release_notes':'Initial portable skills-only release with private workbook administration and action recovery.'},
+                'publication':{'release_notes':'Initial portable skills-only release with private workbook administration and action recovery.', 'countries':countries},
             }},
         }
         archive = output/(slug+'-plugin.zip')
@@ -76,7 +82,8 @@ def main():
         inventory.append(archive.name)
     readiness = {'packages':inventory, 'state':'draft_not_submission_ready',
                  'public_directory_listings':False,
-                 'remaining':['Verify publisher identity and country targeting with creator',
+                 'publisher_name':publisher, 'country_scope':'EU',
+                 'remaining':['Verify Orly Vlot publisher identity and EU targeting in saved portal draft',
                               'Verify all listing URL content without login',
                               'Validate saved portal metadata and complete user-only attestations',
                               'Obtain and verify actual public publication status']}

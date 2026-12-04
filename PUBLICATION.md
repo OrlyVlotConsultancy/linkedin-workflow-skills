@@ -12,13 +12,15 @@ Each page explains installation, examples, execution limits and dependencies.
 Four skills-only plugin draft archives are in `downloads/plugins/`. They include
 the corresponding skill and the shared square PNG listing/composer icon. They
 are **not submitted, approved, published or verified installable listings**.
-The draft developer name is not proof of a verified publisher identity.
+The creator selected Orly Vlot as publisher and the 27 EU countries on 4 December
+2026. These choices are included in each draft archive; the developer name is
+not proof of a verified publisher identity.
 No remote MCP server or publisher data service is included.
 
 Before a public submission:
 
-1. The creator must choose the verified individual/business publisher identity
-   and explicitly select supported countries (or all available countries).
+1. Verify that the saved portal identity is Orly Vlot and the targeting is exactly
+   the 27 EU countries from publication-config.json.
 2. Verify the saved listing, archive validation and any scans required by the
    live submission portal. Resolve skill-only eligibility there; an archive
    format alone does not establish directory eligibility.
